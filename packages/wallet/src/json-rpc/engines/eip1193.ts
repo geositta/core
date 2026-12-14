@@ -8,7 +8,7 @@ import { createPermissionMiddleware } from '@metamask/permission-controller';
 import { createSelectedNetworkMiddleware } from '@metamask/selected-network-controller';
 import type { Json, JsonRpcRequest } from '@metamask/utils';
 
-import { createDefaultApi } from '../default-api.js';
+import { createDefaultApi } from '../middleware/default-api.js';
 import {
   createFilterMiddleware,
   createSubscriptionManager,
