@@ -12,6 +12,7 @@ import {
 import { createPermissionMiddleware } from '@metamask/permission-controller';
 import type { Json, JsonRpcRequest } from '@metamask/utils';
 
+import { createDefaultApi } from '../default-api.js';
 import { createNetworkClientMiddleware } from '../middleware/network-client.js';
 import {
   createUnsupportedMethodMiddleware,
@@ -69,6 +70,19 @@ export function createCaipEngine({
   engine.push(createPermissionMiddleware({ messenger, origin }));
 
   injectEngine(engine, postPermissions);
+
+  // TODO: Remove this cast. The default API expects `origin` and
+  // `networkClientId` in its context, which the legacy engine cannot guarantee
+  // statically. They are populated by the origin and selected network
+  // middleware above.
+  engine.push(
+    asLegacyMiddleware(
+      ...(createDefaultApi({
+        messenger,
+        methodHandlers: rpcOptions?.methodHandlers,
+      }) as unknown as JsonRpcMiddleware<JsonRpcRequest, Json>[]),
+    ),
+  );
 
   // TODO: Subscriptions
 
