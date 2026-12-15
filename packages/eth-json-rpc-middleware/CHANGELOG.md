@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Typed data that is a JSON string and is already normalized, or that cannot be parsed, is not changed. Typed data that is an object is always replaced with a JSON string, as `SignatureController` does.
   - Requests with an invalid `domain.verifyingContract` are not changed, so `createWalletMiddleware` still rejects them, and clients that do not validate it still handle them as before.
   - `domain.chainId` is not changed, so chain ID checks accept the same values as before.
+  - Typed data with a number that is too large to be finite, such as `1e400`, keeps the number, so it can be signed, or fails to be signed, as before.
 
 ### Changed
 
@@ -24,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Hooks that display, compare or forward the values that they receive must expect the normalized values.
   - `domain.verifyingContract` is validated before it is normalized, so the values that were accepted before are still accepted.
   - `domain.chainId` is passed as it was sent.
+  - A number that is too large to be finite, such as `1e400`, is passed as it was before: it is kept if the typed data was not serialized before, and replaced with `null` if it was.
   - V3 and V4 typed data that is an object is always passed as a JSON string, as `SignatureController` does.
 - Bump `@metamask/eth-block-tracker` from `^16.0.0` to `^16.1.0` ([#12099](https://github.com/MetaMask/core/pull/12099))
 - Bump `@metamask/eth-json-rpc-provider` from `^7.0.0` to `^7.1.0` ([#12099](https://github.com/MetaMask/core/pull/12099))
