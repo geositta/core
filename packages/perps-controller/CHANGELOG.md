@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Stop passing `useTerminalApi` to `getMarkets` and `getMarketDataWithPrices`.
   - The `useTerminalApi` tag is no longer set on the `GetMarkets` and `GetMarketDataWithPrices` traces.
 - Import the moved helpers from `@metamask/byte-utils` and `@metamask/type-utils` instead of `@metamask/utils` ([#12228](https://github.com/MetaMask/core/pull/12228))
+- Bump `bignumber.js` from `^9.1.2` to `^11.1.5` ([#11587](https://github.com/MetaMask/core/pull/11587))
 
 ### Fixed
 
